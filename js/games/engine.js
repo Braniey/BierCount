@@ -4,15 +4,16 @@
 // Ein Spielmodul hat die Form:
 // { id, name, icon, minPlayers, maxPlayers, howTo,
 //   init(order, seed) → state, apply(state, move) → state,
-//   createMove(type, state, me) → data,
-//   renderTable(el, state), renderPhone(el, state, me, makeMove) }
+//   createMove(type, state, me, choice) → data,
+//   renderTable(el, state), renderPhone(el, state, me, makeMove(type, choice)) }
 // state enthält mindestens: turn (Name | null), finished (bool),
-// drinks ([{ player, sips, reason, key }])
+// drinks ([{ player, sips, reason, key }]; sips = null: nur der Text zählt)
 
 import { duel } from './duel.js';
+import { schocken } from './schocken.js';
 
-export const GAMES = { [duel.id]: duel };
-export const GAME_ORDER = [duel.id];
+export const GAMES = { [schocken.id]: schocken, [duel.id]: duel };
+export const GAME_ORDER = [schocken.id, duel.id];
 
 // Reihenfolge ist in der Datenbank eine Map { Name: Position }, weil die
 // Regeln nur so prüfen können, ob jemand mitspielt

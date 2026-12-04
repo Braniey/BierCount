@@ -28,7 +28,7 @@ const VIEWS = {
     counter:   renderCounterView,
     dashboard: renderDashboardView,
     stats:     renderStatsView,
-    games:     (state, stats, games) => renderGamesView(state, games, type => actions.makeMove(currentRoom(), type)),
+    games:     (state, stats, games) => renderGamesView(state, games, (type, choice) => actions.makeMove(currentRoom(), type, choice)),
 };
 
 let activeTab = 'setup';
@@ -393,13 +393,13 @@ const actions = {
         render();
     },
 
-    makeMove: safe(async (gid, type) => {
+    makeMove: safe(async (gid, type, choice) => {
         const ctx = requirePlayer();
         if (!ctx || !gid) return;
         const raw = getState().data?.games?.[gid];
         const { def, state } = computeGame(raw);
         if (!state || state.turn !== ctx.player) return;
-        await gameService.addMove(ctx.id, gid, ctx.player, type, def.createMove(type, state, ctx.player));
+        await gameService.addMove(ctx.id, gid, ctx.player, type, def.createMove(type, state, ctx.player, choice));
     }),
 
     rematch: safe(async gid => {

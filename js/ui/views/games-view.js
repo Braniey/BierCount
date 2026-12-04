@@ -140,7 +140,7 @@ function renderRoom(raw, me, games, makeMove) {
         const drinks = [...state.drinks].reverse();
         $('#room-drinks-card').hidden = !drinks.length;
         $('#room-drinks').innerHTML = drinks.map(d => `
-          <li class="${d.player === me ? 'is-me' : ''}"><b>${esc(d.player)}</b> · ${sipsText(d.sips)} <span class="muted">– ${esc(d.reason)}</span></li>`).join('');
+          <li class="${d.player === me ? 'is-me' : ''}"><b>${esc(d.player)}</b>${d.sips == null ? '' : ` · ${sipsText(d.sips)}`} <span class="muted">– ${esc(d.reason)}</span></li>`).join('');
 
         $('#room-phone').hidden = !playing;
         if (playing) def.renderPhone($('#room-phone'), state, me, makeMove);

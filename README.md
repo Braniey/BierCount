@@ -59,7 +59,18 @@ Jeder ist in höchstens einem Spiel gleichzeitig. Nicht gestartete Lobbys versch
 
 | Spiel | Spieler | Regeln |
 |---|---|---|
+| 🎲 Schocken | 2–8 | Kronen-Regeln (Dortmunder Spielweise) **ohne Jule**, siehe unten. |
 | 🎲 Würfelduell | 2–10 | Reihum würfelt jeder einmal, der Niedrigste trinkt 1 Schluck. Gleichstand ganz unten → Stechen, jede Stechrunde +1 Schluck. |
+
+#### Schocken
+
+- 13 Deckel in der Mitte, zwei Halbzeiten. Haben zwei Verschiedene je eine Halbzeit verloren, spielen die beiden ein **Finale** (der Verlierer der 1. Halbzeit beginnt).
+- Der Starter einer Runde würfelt bis zu **3×**, seine Wurfzahl ist die Vorgabe für alle anderen. Würfel kann man **rauslegen** (die sehen alle); was im Becher liegt, sieht nur man selbst. **Zwei Sechsen → eine Eins** (drei → zwei), nicht beim letzten Wurf.
+- **Erste Runde des Spiels:** jeder würfelt genau einmal, alles liegt offen.
+- Wertung (Deckel): Hausnummer 1 · Straße 2 · General 3 · Schock 2–6 = 2–6 · **Schock aus** = alle, Halbzeit vorbei.
+- Gleicher Wurf: Wer weniger Würfe brauchte, gewinnt – sonst, wer früher dran war.
+- Der Schlechteste der Runde bekommt so viele Deckel, wie der beste Wurf wert ist – erst aus der Mitte, danach vom Besten. Wer dann keine Deckel hat, ist für die Halbzeit raus. Der Verlierer beginnt die nächste Runde.
+- **Trinken:** Wer eine Halbzeit (oder das Finale) verliert, trinkt 3 Schlücke. Wer das Spiel verliert, gibt die nächste Runde aus.
 
 ## Projektstruktur
 
