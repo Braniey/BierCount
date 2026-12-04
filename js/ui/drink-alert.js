@@ -25,18 +25,19 @@ export function watchDrinks(games, me) {
     }
 }
 
-export const sipsText = n => `${n} ${n === 1 ? 'Schluck' : 'Schlücke'}`;
+export const sipsText = n => (n == null ? '' : `${n} ${n === 1 ? 'Schluck' : 'Schlücke'}`);
 
 function alertDrink({ sips, reason }) {
     celebrate({
         big: '🍺',
-        title: `Du trinkst ${sipsText(sips)}`,
-        subtitle: reason,
+        title: sips == null ? reason : `Du trinkst ${sipsText(sips)}`,
+        subtitle: sips == null ? '' : reason,
         confetti: false,
         action: 'Prost!',
         duration: 8000,
     });
 }
 
-// Ein Zug kann mehrere Meldungen auslösen (z. B. für mehrere Spieler)
-const drinkKey = d => `${d.key}:${d.player}`;
+// Ein Zug kann mehrere Meldungen auslösen (mehrere Spieler oder z. B.
+// Halbzeit und Spiel gleichzeitig verloren)
+const drinkKey = d => `${d.key}:${d.player}:${d.reason}`;
